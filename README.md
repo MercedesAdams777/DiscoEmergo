@@ -1,4 +1,4 @@
-# Disco Et Emergo — Landing Page
+# Disco Emergo — Landing Page
 
 Interactive adult learning & team coaching landing page (*"Host productive meetings that don't suck!"*).
 

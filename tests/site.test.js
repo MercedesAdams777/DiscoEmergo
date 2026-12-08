@@ -17,7 +17,7 @@ test('validateContactData accepts valid form input and rejects invalid fields', 
     const valid = validateContactData({
         name: 'Jared Karol',
         email: 'jared@example.com',
-        organization: 'Disco Et Emergo',
+        organization: 'Disco Emergo',
         message: 'We would love to book a session for 30 team leads.'
     });
     assert.equal(valid.valid, true);
@@ -40,17 +40,17 @@ test('buildMailtoUrl and formatClipboardSummary include sender details and organ
         message: 'Looking for an interactive meeting transformation workshop.'
     };
     const config = {
-        fallbackEmail: 'coaching@discoetemergo.example.com',
-        subjectPrefix: '[Disco Et Emergo]'
+        fallbackEmail: 'coaching@discoemergo.example.com',
+        subjectPrefix: '[Disco Emergo]'
     };
 
     const mailto = buildMailtoUrl(formData, config);
-    assert.match(mailto, /^mailto:coaching@discoetemergo\.example\.com\?subject=/);
+    assert.match(mailto, /^mailto:coaching@discoemergo\.example\.com\?subject=/);
     assert.match(decodeURIComponent(mailto), /Mercedes Adams \(Acme Learning \(40 people\)\)/);
     assert.match(decodeURIComponent(mailto), /Looking for an interactive meeting transformation workshop\./);
 
     const clip = formatClipboardSummary(formData, config);
-    assert.match(clip, /To: coaching@discoetemergo\.example\.com/);
+    assert.match(clip, /To: coaching@discoemergo\.example\.com/);
     assert.match(clip, /Organization \/ Team Size: Acme Learning \(40 people\)/);
 });
 
@@ -70,12 +70,12 @@ test('submitContactForm uses mailto fallback when accessKey is empty', async () 
             name: 'Alex Rivera',
             email: 'alex@company.com',
             organization: 'Product Team',
-            message: 'Interested in bringing Disco Et Emergo to our quarterly offsite.'
+            message: 'Interested in bringing Disco Emergo to our quarterly offsite.'
         },
-        { accessKey: '', fallbackEmail: 'hello@discoetemergo.example.com' }
+        { accessKey: '', fallbackEmail: 'hello@discoemergo.example.com' }
     );
     assert.equal(res.status, 'fallback_mailto');
-    assert.ok(res.mailtoUrl.startsWith('mailto:hello@discoetemergo.example.com'));
+    assert.ok(res.mailtoUrl.startsWith('mailto:hello@discoemergo.example.com'));
 });
 
 test('submitContactForm sends POST via fetch when plug-and-play accessKey is configured', async () => {

@@ -1,5 +1,5 @@
 /**
- * Disco Et Emergo — Main Client Script
+ * Disco Emergo — Main Client Script
  * Handles mobile navigation and the plug-and-play static contact form
  * (supports Web3Forms / Formspree fetch relay with automatic mailto: fallback for GitHub Pages).
  */
@@ -9,8 +9,8 @@ const DEFAULT_CONTACT_CONFIG = {
     // or change endpointUrl to a Formspree endpoint (https://formspree.io/f/YOUR_ID)
     endpointUrl: 'https://api.web3forms.com/submit',
     accessKey: '',
-    fallbackEmail: 'hello@discoetemergo.example.com',
-    subjectPrefix: '[Disco Et Emergo Inquiry]'
+    fallbackEmail: 'hello@discoemergo.example.com',
+    subjectPrefix: '[Disco Emergo Inquiry]'
 };
 
 /**

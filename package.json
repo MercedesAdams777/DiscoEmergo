@@ -1,8 +1,8 @@
 {
-  "name": "disco-et-emergo-website",
+  "name": "disco-emergo-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Disco Et Emergo landing page for GitHub Pages",
+  "description": "Disco Emergo landing page for GitHub Pages",
   "license": "MIT",
   "scripts": {
     "test": "node --test tests/site.test.js",
