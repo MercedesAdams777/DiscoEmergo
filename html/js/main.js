@@ -13,25 +13,71 @@ const DEFAULT_CONTACT_CONFIG = {
     subjectPrefix: '[Disco Emergo Inquiry]'
 };
 
+const CONFIRMATION_MESSAGE =
+    'Thanks for reaching out! Mercedes and Jared have your note and will reply within one to two business days with a link to grab a relaxed 20-minute time slot. In the meantime, consider this one less draining meeting on your calendar.';
+
+/**
+ * Formats the selected partner type, including custom "Other" text when provided.
+ * @param {{ partnerType?: string, partnerTypeOther?: string }} data
+ * @returns {string}
+ */
+function formatPartnerType(data) {
+    const selected = (data.partnerType || '').trim();
+    const otherText = (data.partnerTypeOther || '').trim();
+    if (selected === 'Other') {
+        return otherText ? `Other: ${otherText}` : 'Other';
+    }
+    return selected || (otherText ? `Other: ${otherText}` : 'Not specified');
+}
+
+/**
+ * Builds structured plain-text lines summarizing the contact form and intake answers.
+ * @param {{
+ *   name: string,
+ *   email: string,
+ *   organization?: string,
+ *   partnerType?: string,
+ *   partnerTypeOther?: string,
+ *   groupSize?: string,
+ *   rhythms?: string[],
+ *   message?: string,
+ *   timeline?: string
+ * }} data
+ * @returns {string[]}
+ */
+function buildInquiryBodyLines(data) {
+    const rhythms = Array.isArray(data.rhythms)
+        ? data.rhythms.map((item) => String(item).trim()).filter(Boolean)
+        : [];
+
+    return [
+        `Name: ${(data.name || '').trim()}`,
+        `Work Email: ${(data.email || '').trim()}`,
+        `Organization Name: ${(data.organization || '').trim() || 'Not specified'}`,
+        '',
+        `1. Who are we partnering with?: ${formatPartnerType(data)}`,
+        `2. Group size: ${(data.groupSize || '').trim() || 'Not specified'}`,
+        `3. Disco Emergo rhythm(s): ${rhythms.length ? rhythms.join('; ') : 'Not specified'}`,
+        `4. Biggest meeting or collaboration headache: ${(data.message || '').trim() || 'Not provided'}`,
+        `5. Timeline: ${(data.timeline || '').trim() || 'Not specified'}`
+    ];
+}
+
 /**
  * Validates contact form fields.
- * @param {{ name: string, email: string, organization?: string, message: string, botcheck?: boolean }} data
+ * @param {{ name: string, email: string, organization?: string, message?: string, botcheck?: boolean }} data
  * @returns {{ valid: boolean, errors: string[] }}
  */
 function validateContactData(data) {
     const errors = [];
     const name = (data.name || '').trim();
     const email = (data.email || '').trim();
-    const message = (data.message || '').trim();
 
     if (!name) {
         errors.push('Please enter your name.');
     }
     if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        errors.push('Please enter a valid email address.');
-    }
-    if (!message || message.length < 5) {
-        errors.push('Please share a brief message (at least 5 characters).');
+        errors.push('Please enter a valid work email address.');
     }
 
     return {
@@ -42,7 +88,7 @@ function validateContactData(data) {
 
 /**
  * Builds a pre-filled mailto: URI from contact form data.
- * @param {{ name: string, email: string, organization?: string, message: string }} data
+ * @param {object} data
  * @param {typeof DEFAULT_CONTACT_CONFIG} config
  * @returns {string}
  */
@@ -53,21 +99,14 @@ function buildMailtoUrl(data, config = DEFAULT_CONTACT_CONFIG) {
         ? ` (${data.organization.trim()})`
         : '';
     const subject = `${prefix} Coaching Session Inquiry from ${data.name.trim()}${orgPart}`;
-    const bodyLines = [
-        `Name: ${data.name.trim()}`,
-        `Email: ${data.email.trim()}`,
-        `Organization / Team Size: ${(data.organization || '').trim() || 'Not specified'}`,
-        '',
-        'Message:',
-        data.message.trim()
-    ];
+    const bodyLines = buildInquiryBodyLines(data);
 
     return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
 }
 
 /**
  * Formats plain-text summary for clipboard copying.
- * @param {{ name: string, email: string, organization?: string, message: string }} data
+ * @param {object} data
  * @param {typeof DEFAULT_CONTACT_CONFIG} config
  * @returns {string}
  */
@@ -75,11 +114,7 @@ function formatClipboardSummary(data, config = DEFAULT_CONTACT_CONFIG) {
     const recipient = config.fallbackEmail || DEFAULT_CONTACT_CONFIG.fallbackEmail;
     return [
         `To: ${recipient}`,
-        `Name: ${(data.name || '').trim()}`,
-        `Email: ${(data.email || '').trim()}`,
-        `Organization / Team Size: ${(data.organization || '').trim() || 'Not specified'}`,
-        '',
-        (data.message || '').trim()
+        ...buildInquiryBodyLines(data)
     ].join('\n');
 }
 
@@ -87,7 +122,7 @@ function formatClipboardSummary(data, config = DEFAULT_CONTACT_CONFIG) {
  * Submits the contact form either via configured serverless endpoint (Web3Forms / Formspree)
  * or falls back to pre-filled mailto link when no access key is configured.
  *
- * @param {{ name: string, email: string, organization?: string, message: string, botcheck?: boolean }} data
+ * @param {object} data
  * @param {typeof DEFAULT_CONTACT_CONFIG} config
  * @param {typeof fetch} [fetchImpl]
  * @returns {Promise<{ status: 'spam_blocked' | 'validation_error' | 'sent_api' | 'fallback_mailto', message: string, mailtoUrl?: string, errors?: string[] }>}
@@ -119,6 +154,10 @@ async function submitContactForm(data, config = DEFAULT_CONTACT_CONFIG, fetchImp
         mergedConfig.endpointUrl !== DEFAULT_CONTACT_CONFIG.endpointUrl
     );
 
+    const rhythms = Array.isArray(data.rhythms)
+        ? data.rhythms.map((item) => String(item).trim()).filter(Boolean)
+        : [];
+
     // 3. If an accessKey or custom Formspree URL is configured, submit via fetch
     if ((hasAccessKey || isCustomEndpoint) && fetchImpl) {
         try {
@@ -126,7 +165,11 @@ async function submitContactForm(data, config = DEFAULT_CONTACT_CONFIG, fetchImp
                 name: data.name.trim(),
                 email: data.email.trim(),
                 organization: (data.organization || '').trim(),
-                message: data.message.trim(),
+                partnerType: formatPartnerType(data),
+                groupSize: (data.groupSize || '').trim(),
+                rhythms: rhythms.join('; '),
+                message: (data.message || '').trim(),
+                timeline: (data.timeline || '').trim(),
                 subject: `${mergedConfig.subjectPrefix} Inquiry from ${data.name.trim()}`
             };
             if (hasAccessKey) {
@@ -145,7 +188,7 @@ async function submitContactForm(data, config = DEFAULT_CONTACT_CONFIG, fetchImp
             if (response && response.ok) {
                 return {
                     status: 'sent_api',
-                    message: "Message sent! Thanks for reaching out — we'll get back to you soon."
+                    message: CONFIRMATION_MESSAGE
                 };
             }
         } catch (_err) {
@@ -157,7 +200,7 @@ async function submitContactForm(data, config = DEFAULT_CONTACT_CONFIG, fetchImp
     const mailtoUrl = buildMailtoUrl(data, mergedConfig);
     return {
         status: 'fallback_mailto',
-        message: "We've prepared your message in your email app! You can also copy the details below.",
+        message: CONFIRMATION_MESSAGE,
         mailtoUrl
     };
 }
@@ -212,14 +255,33 @@ function initSite(doc = typeof document !== 'undefined' ? document : null, custo
     if (form && statusBox && statusText) {
         let lastFormData = null;
 
+        // Auto-select "Other" radio when typing in the "Other" text input
+        const partnerOtherRadio = doc.getElementById('contact-partner-other-radio');
+        const partnerOtherInput = doc.getElementById('contact-partner-other');
+        if (partnerOtherRadio && partnerOtherInput) {
+            const selectOtherRadio = () => {
+                partnerOtherRadio.checked = true;
+            };
+            partnerOtherInput.addEventListener('focus', selectOtherRadio);
+            partnerOtherInput.addEventListener('input', selectOtherRadio);
+        }
+
         form.addEventListener('submit', async (event) => {
             event.preventDefault();
+
+            const selectedRhythms = Array.from(form.querySelectorAll('[name="rhythms"]:checked'))
+                .map((input) => input.value);
 
             const formData = {
                 name: (form.querySelector('[name="name"]')?.value || ''),
                 email: (form.querySelector('[name="email"]')?.value || ''),
                 organization: (form.querySelector('[name="organization"]')?.value || ''),
+                partnerType: (form.querySelector('[name="partnerType"]:checked')?.value || ''),
+                partnerTypeOther: (form.querySelector('[name="partnerTypeOther"]')?.value || ''),
+                groupSize: (form.querySelector('[name="groupSize"]:checked')?.value || ''),
+                rhythms: selectedRhythms,
                 message: (form.querySelector('[name="message"]')?.value || ''),
+                timeline: (form.querySelector('[name="timeline"]:checked')?.value || ''),
                 botcheck: Boolean(form.querySelector('[name="botcheck"]')?.checked)
             };
 
@@ -240,6 +302,9 @@ function initSite(doc = typeof document !== 'undefined' ? document : null, custo
             lastFormData = formData;
             statusBox.classList.add('bg-brand-mint/30', 'border-brand-teal');
             statusText.textContent = result.message;
+            if (copyBtn) {
+                copyBtn.textContent = 'Copy Inquiry Details';
+            }
 
             if (result.status === 'fallback_mailto' && result.mailtoUrl) {
                 if (mailtoLink) {
@@ -285,6 +350,8 @@ if (typeof document !== 'undefined') {
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         DEFAULT_CONTACT_CONFIG,
+        CONFIRMATION_MESSAGE,
+        formatPartnerType,
         validateContactData,
         buildMailtoUrl,
         formatClipboardSummary,

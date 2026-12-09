@@ -4,6 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 
 const {
+    CONFIRMATION_MESSAGE,
     validateContactData,
     buildMailtoUrl,
     formatClipboardSummary,
@@ -13,31 +14,37 @@ const {
 const ROOT_DIR = path.resolve(__dirname, '..');
 const HTML_DIR = path.join(ROOT_DIR, 'html');
 
-test('validateContactData accepts valid form input and rejects invalid fields', () => {
+test('validateContactData accepts valid form input (including optional message) and rejects invalid fields', () => {
     const valid = validateContactData({
         name: 'Jared Karol',
         email: 'jared@example.com',
-        organization: 'Disco Emergo',
-        message: 'We would love to book a session for 30 team leads.'
+        organization: 'Disco Emergo'
     });
     assert.equal(valid.valid, true);
     assert.equal(valid.errors.length, 0);
 
     const invalid = validateContactData({
         name: '   ',
-        email: 'not-an-email',
-        message: 'hi'
+        email: 'not-an-email'
     });
     assert.equal(invalid.valid, false);
-    assert.equal(invalid.errors.length, 3);
+    assert.equal(invalid.errors.length, 2);
 });
 
-test('buildMailtoUrl and formatClipboardSummary include sender details and organization', () => {
+test('buildMailtoUrl and formatClipboardSummary include sender details and intake answers', () => {
     const formData = {
         name: 'Mercedes Adams',
         email: 'mercedes@example.com',
-        organization: 'Acme Learning (40 people)',
-        message: 'Looking for an interactive meeting transformation workshop.'
+        organization: 'Acme Learning',
+        partnerType: 'Other',
+        partnerTypeOther: 'Community Cooperative',
+        groupSize: 'A mid-sized department or team (25–75 people)',
+        rhythms: [
+            'Learn the Steps (Virtual Workshop): 90-minute interactive session for up to 25 people',
+            'Lead the Dance (Coaching & Train-the-Trainer): Custom support for internal champions'
+        ],
+        message: 'Meetings running over time and too many status calls.',
+        timeline: '1 to 3 months out'
     };
     const config = {
         fallbackEmail: 'coaching@discoemergo.example.com',
@@ -46,12 +53,19 @@ test('buildMailtoUrl and formatClipboardSummary include sender details and organ
 
     const mailto = buildMailtoUrl(formData, config);
     assert.match(mailto, /^mailto:coaching@discoemergo\.example\.com\?subject=/);
-    assert.match(decodeURIComponent(mailto), /Mercedes Adams \(Acme Learning \(40 people\)\)/);
-    assert.match(decodeURIComponent(mailto), /Looking for an interactive meeting transformation workshop\./);
+    const decoded = decodeURIComponent(mailto);
+    assert.match(decoded, /Mercedes Adams \(Acme Learning\)/);
+    assert.match(decoded, /Other: Community Cooperative/);
+    assert.match(decoded, /A mid-sized department or team \(25–75 people\)/);
+    assert.match(decoded, /Learn the Steps \(Virtual Workshop\)/);
+    assert.match(decoded, /Meetings running over time and too many status calls\./);
+    assert.match(decoded, /1 to 3 months out/);
 
     const clip = formatClipboardSummary(formData, config);
     assert.match(clip, /To: coaching@discoemergo\.example\.com/);
-    assert.match(clip, /Organization \/ Team Size: Acme Learning \(40 people\)/);
+    assert.match(clip, /Organization Name: Acme Learning/);
+    assert.match(clip, /1\. Who are we partnering with\?: Other: Community Cooperative/);
+    assert.match(clip, /5\. Timeline: 1 to 3 months out/);
 });
 
 test('submitContactForm blocks honeypot spam submissions', async () => {
@@ -64,17 +78,19 @@ test('submitContactForm blocks honeypot spam submissions', async () => {
     assert.equal(res.status, 'spam_blocked');
 });
 
-test('submitContactForm uses mailto fallback when accessKey is empty', async () => {
+test('submitContactForm uses mailto fallback and returns confirmation message when accessKey is empty', async () => {
     const res = await submitContactForm(
         {
             name: 'Alex Rivera',
             email: 'alex@company.com',
             organization: 'Product Team',
-            message: 'Interested in bringing Disco Emergo to our quarterly offsite.'
+            partnerType: 'Corporate / Private Sector Team',
+            timeline: 'Within the next 30 days'
         },
         { accessKey: '', fallbackEmail: 'hello@discoemergo.example.com' }
     );
     assert.equal(res.status, 'fallback_mailto');
+    assert.equal(res.message, CONFIRMATION_MESSAGE);
     assert.ok(res.mailtoUrl.startsWith('mailto:hello@discoemergo.example.com'));
 });
 
@@ -93,7 +109,11 @@ test('submitContactForm sends POST via fetch when plug-and-play accessKey is con
             name: 'Alex Rivera',
             email: 'alex@company.com',
             organization: 'Engineering',
-            message: 'We want to host productive meetings that do not suck!'
+            partnerType: 'Corporate / Private Sector Team',
+            groupSize: 'A tight-knit group (15–25 people)',
+            rhythms: ['Practice the Moves (In-Person Intensive): 3.5-hour hands-on workshop for 15–20 people'],
+            message: 'We want to host productive meetings that do not suck!',
+            timeline: 'Planning ahead for later this year'
         },
         {
             endpointUrl: 'https://api.web3forms.com/submit',
@@ -103,11 +123,15 @@ test('submitContactForm sends POST via fetch when plug-and-play accessKey is con
     );
 
     assert.equal(res.status, 'sent_api');
+    assert.equal(res.message, CONFIRMATION_MESSAGE);
     assert.equal(capturedUrl, 'https://api.web3forms.com/submit');
     const parsedBody = JSON.parse(capturedOptions.body);
     assert.equal(parsedBody.access_key, 'test-public-access-key-123');
     assert.equal(parsedBody.name, 'Alex Rivera');
     assert.equal(parsedBody.email, 'alex@company.com');
+    assert.equal(parsedBody.partnerType, 'Corporate / Private Sector Team');
+    assert.equal(parsedBody.groupSize, 'A tight-knit group (15–25 people)');
+    assert.equal(parsedBody.timeline, 'Planning ahead for later this year');
 });
 
 test('submitContactForm gracefully falls back to mailto if API fetch fails', async () => {
@@ -129,6 +153,7 @@ test('submitContactForm gracefully falls back to mailto if API fetch fails', asy
     );
 
     assert.equal(res.status, 'fallback_mailto');
+    assert.equal(res.message, CONFIRMATION_MESSAGE);
     assert.ok(res.mailtoUrl.startsWith('mailto:'));
 });
 
@@ -159,6 +184,19 @@ test('html/index.html and logo assets exist and contain all required sections an
     assert.match(html, /Learn, practice, grow — emerge!/);
     assert.match(html, /https:\/\/speakwiseapp\.com\/blog\/time-spent-in-meetings-statistics/);
     assert.match(html, /https:\/\/www\.nber\.org\/papers\/w35706/);
+    assert.match(html, /id="lets-dance"/);
+    assert.match(html, /Team &amp; Organizational Programs/);
+    assert.match(html, /Choose Your Rhythm/);
+    assert.match(html, /Pathway 1: Learn the Steps \(Virtual Experiences\)/);
+    assert.match(html, /Pathway 2: Practice the Moves \(In-Person Workshop\)/);
+    assert.match(html, /Pathway 3: Lead the Dance \(Coaching &amp; Train-the-Trainer\)/);
     assert.match(html, /id="contact-form"/);
+    assert.match(html, /Start a Conversation with Mercedes &amp; Jared/);
+    assert.match(html, /1\. Who are we partnering with\?/);
+    assert.match(html, /2\. Roughly how many people are you hoping to include\?/);
+    assert.match(html, /3\. Which rhythm catches your eye right now\?/);
+    assert.match(html, /4\. What is the biggest meeting or collaboration headache/);
+    assert.match(html, /5\. What kind of timeline are you working with\?/);
+    assert.match(html, /Send It Over &amp; Let’s Chat/);
 });
 
