@@ -174,10 +174,10 @@ test('html/index.html and logo assets exist and contain all required sections an
 
     // Verify key content from PDF
     assert.match(html, /Host productive meetings/i);
-    assert.match(html, /Bring your personality to the table\./);
-    assert.match(html, /Be Respectful\./);
-    assert.match(html, /Always pause to reflect\./);
-    assert.match(html, /Measure the experience against your intention\./);
+    assert.match(html, /Earn the gift of attendance\./);
+    assert.match(html, /Bring a clear point of view\./);
+    assert.match(html, /Be dynamic\./);
+    assert.match(html, /Measure experience against intention\./);
     assert.match(html, /Give yourself grace\./);
     assert.match(html, /Jared Karol/);
     assert.match(html, /Mercedes Adams/);
