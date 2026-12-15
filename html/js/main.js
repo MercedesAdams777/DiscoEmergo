@@ -8,8 +8,8 @@ const DEFAULT_CONTACT_CONFIG = {
     // Plug-and-Play: Paste your free Web3Forms Access Key (https://web3forms.com)
     // or change endpointUrl to a Formspree endpoint (https://formspree.io/f/YOUR_ID)
     endpointUrl: 'https://api.web3forms.com/submit',
-    accessKey: '',
-    fallbackEmail: 'hello@discoemergo.example.com',
+    accessKey: '62fa35d4-330a-4ee7-a6ef-392e75436347',
+    fallbackEmail: 'discoemergo@gmail.com',
     subjectPrefix: '[Disco Emergo Inquiry]'
 };
 
