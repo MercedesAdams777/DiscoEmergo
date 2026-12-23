@@ -184,6 +184,12 @@ test('html/index.html and logo assets exist and contain all required sections an
     assert.match(html, /Learn, practice, grow — emerge!/);
     assert.match(html, /https:\/\/speakwiseapp\.com\/blog\/time-spent-in-meetings-statistics/);
     assert.match(html, /https:\/\/www\.nber\.org\/papers\/w35706/);
+    assert.match(html, /id="learning-journey"/);
+    assert.match(html, /The Learning Journey/);
+    assert.match(html, /5 Meeting Basics/);
+    assert.match(html, /Choreography for Success/);
+    assert.match(html, /4 Transitions/);
+    assert.match(html, /Mindset Shifts for Leaders/);
     assert.match(html, /id="lets-dance"/);
     assert.match(html, /Team &amp; Organizational Programs/);
     assert.match(html, /Choose Your Rhythm/);

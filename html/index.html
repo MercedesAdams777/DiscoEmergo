@@ -133,16 +133,18 @@
             </a>
 
             <!-- Desktop Links -->
-            <div class="hidden md:flex items-center gap-8 text-2xl font-hand font-bold text-brand-text">
+            <div class="hidden md:flex items-center gap-5 lg:gap-7 text-xl lg:text-2xl font-hand font-bold text-brand-text">
                 <a href="#problem" class="hover:text-brand-teal hover:scale-105 transition-transform">The Impact</a>
                 <a href="#principles" class="hover:text-brand-teal hover:scale-105 transition-transform">Four
                     Principles</a>
+                <a href="#learning-journey" class="hover:text-brand-teal hover:scale-105 transition-transform">Learning
+                    Journey</a>
                 <a href="#facilitators"
                     class="hover:text-brand-teal hover:scale-105 transition-transform">Facilitators</a>
                 <a href="#lets-dance"
                     class="hover:text-brand-teal hover:scale-105 transition-transform">Let's Dance</a>
                 <a href="#contact"
-                    class="bg-brand-marine text-white px-7 py-2.5 rounded-[2rem] font-sans font-bold text-base hover:bg-brand-teal transition-all border-2 border-transparent shadow-[4px_4px_0px_rgba(19,94,103,0.2)] hover:shadow-[6px_6px_0px_rgba(19,94,103,0.25)] hover:-translate-y-0.5 transform">
+                    class="bg-brand-marine text-white px-6 lg:px-7 py-2.5 rounded-[2rem] font-sans font-bold text-base hover:bg-brand-teal transition-all border-2 border-transparent shadow-[4px_4px_0px_rgba(19,94,103,0.2)] hover:shadow-[6px_6px_0px_rgba(19,94,103,0.25)] hover:-translate-y-0.5 transform whitespace-nowrap">
                     Get Started
                 </a>
             </div>
@@ -162,6 +164,7 @@
             class="hidden md:hidden bg-[#FEFDF8] border-b-[3px] border-brand-seafoam/40 px-6 pt-2 pb-6 space-y-3 text-2xl font-hand font-bold text-brand-text">
             <a href="#problem" class="block py-2 hover:text-brand-teal">The Impact</a>
             <a href="#principles" class="block py-2 hover:text-brand-teal">Four Principles</a>
+            <a href="#learning-journey" class="block py-2 hover:text-brand-teal">Learning Journey</a>
             <a href="#facilitators" class="block py-2 hover:text-brand-teal">Facilitators</a>
             <a href="#lets-dance" class="block py-2 hover:text-brand-teal">Let's Dance</a>
             <a href="#contact"
@@ -435,6 +438,204 @@
                         </ul>
                     </article>
 
+                </div>
+            </div>
+        </section>
+
+        <!-- The Learning Journey Section -->
+        <section id="learning-journey" class="py-24 px-6 relative z-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center mb-14 max-w-3xl mx-auto">
+                    <h2 class="text-5xl md:text-6xl font-marker font-bold mb-5 text-brand-text transform -rotate-1">
+                        <span class="marker-highlight">The Learning Journey</span>
+                    </h2>
+                    <p class="text-brand-text/85 text-2xl md:text-3xl font-hand leading-relaxed">
+                        From foundational meeting choreography to advancing leadership mindsets—meet your team right
+                        where they are and grow step by step.
+                    </p>
+                </div>
+
+                <!-- Visual Journey Graphic: 5 Basics -> 4 Principles -> 4 Transitions -->
+                <div class="bubbly-card p-5 sm:p-8 md:p-10 bg-white mb-12">
+                    <svg viewBox="0 0 1000 370" role="img"
+                        aria-label="The Disco Emergo Learning Journey showing three ascending stages: Stage 1 Beginner — 5 Meeting Basics (Choreography for Success), Stage 2 Core — 4 Principles (Curating the Experience), and Stage 3 Level-Up — 4 Transitions (Mindset Shifts for Leaders)"
+                        class="w-full h-auto block">
+                        <defs>
+                            <linearGradient id="journeyPathGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#6BBBAE" />
+                                <stop offset="50%" stop-color="#1E8A8A" />
+                                <stop offset="100%" stop-color="#135E67" />
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Subtle decorative background blobs -->
+                        <circle cx="170" cy="240" r="95" fill="#A8E6CF" opacity="0.22" />
+                        <circle cx="500" cy="185" r="95" fill="#FFD3B6" opacity="0.22" />
+                        <circle cx="830" cy="128" r="95" fill="#A0C4FF" opacity="0.22" />
+
+                        <!-- Soaring bird accents echoing Disco Emergo brand mark -->
+                        <g fill="#6BBBAE" opacity="0.7">
+                            <path d="M292 104 Q302 90 315 98 Q304 98 298 108 Q290 99 278 102 Q287 95 292 104 Z" />
+                            <path d="M624 56 Q636 40 652 50 Q638 50 631 61 Q622 50 607 54 Q618 46 624 56 Z"
+                                fill="#1E8A8A" />
+                            <path d="M936 28 Q946 15 960 23 Q949 23 943 32 Q935 23 923 26 Q932 20 936 28 Z"
+                                fill="#135E67" />
+                        </g>
+
+                        <!-- Ascending dotted journey path -->
+                        <path d="M305 235 C336 235, 336 182, 362 182" fill="none" stroke="url(#journeyPathGrad)"
+                            stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" />
+                        <polygon points="366,182 353,174 353,190" fill="#1E8A8A" />
+
+                        <path d="M633 182 C664 182, 664 128, 689 128" fill="none" stroke="url(#journeyPathGrad)"
+                            stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" />
+                        <polygon points="693,128 680,120 680,136" fill="#135E67" />
+
+                        <!-- Stage 1: 5 Meeting Basics -->
+                        <g>
+                            <rect x="46" y="161" width="265" height="160" rx="24" fill="#135E67" opacity="0.1" />
+                            <rect x="40" y="155" width="265" height="160" rx="24" fill="#FFFFFF" stroke="#6BBBAE"
+                                stroke-width="3" />
+                            <rect x="86" y="173" width="173" height="26" rx="13" fill="#A8E6CF" />
+                            <text x="172.5" y="190" text-anchor="middle" font-family="Nunito, sans-serif"
+                                font-size="11.5" font-weight="800" fill="#135E67" letter-spacing="0.8">STAGE 1 • BEGINNER</text>
+                            <text x="172.5" y="234" text-anchor="middle" font-family="Kalam, cursive" font-size="27"
+                                font-weight="700" fill="#135E67">5 Meeting Basics</text>
+                            <text x="172.5" y="260" text-anchor="middle" font-family="Nunito, sans-serif"
+                                font-size="14.5" font-weight="700" fill="#4A5568">Choreography for Success</text>
+                            <text x="172.5" y="294" text-anchor="middle" font-family="Caveat, cursive" font-size="21"
+                                font-weight="700" fill="#1E8A8A">Learn the fundamentals</text>
+                        </g>
+
+                        <!-- Stage 2: 4 Principles -->
+                        <g>
+                            <rect x="374" y="108" width="265" height="160" rx="24" fill="#135E67" opacity="0.1" />
+                            <rect x="368" y="102" width="265" height="160" rx="24" fill="#FFFFFF" stroke="#1E8A8A"
+                                stroke-width="3" />
+                            <rect x="424" y="120" width="153" height="26" rx="13" fill="#FFD3B6" />
+                            <text x="500.5" y="137" text-anchor="middle" font-family="Nunito, sans-serif"
+                                font-size="11.5" font-weight="800" fill="#135E67" letter-spacing="0.8">STAGE 2 • CORE</text>
+                            <text x="500.5" y="181" text-anchor="middle" font-family="Kalam, cursive" font-size="27"
+                                font-weight="700" fill="#135E67">4 Principles</text>
+                            <text x="500.5" y="207" text-anchor="middle" font-family="Nunito, sans-serif"
+                                font-size="14.5" font-weight="700" fill="#4A5568">Curating the Experience</text>
+                            <text x="500.5" y="241" text-anchor="middle" font-family="Caveat, cursive" font-size="21"
+                                font-weight="700" fill="#1E8A8A">Collaborate with intention</text>
+                        </g>
+
+                        <!-- Stage 3: 4 Transitions -->
+                        <g>
+                            <rect x="701" y="54" width="265" height="160" rx="24" fill="#135E67" opacity="0.12" />
+                            <rect x="695" y="48" width="265" height="160" rx="24" fill="#FFFFFF" stroke="#135E67"
+                                stroke-width="3" />
+                            <rect x="742" y="66" width="171" height="26" rx="13" fill="#A0C4FF" />
+                            <text x="827.5" y="83" text-anchor="middle" font-family="Nunito, sans-serif"
+                                font-size="11.5" font-weight="800" fill="#135E67" letter-spacing="0.8">STAGE 3 • LEVEL-UP</text>
+                            <text x="827.5" y="127" text-anchor="middle" font-family="Kalam, cursive" font-size="27"
+                                font-weight="700" fill="#135E67">4 Transitions</text>
+                            <text x="827.5" y="153" text-anchor="middle" font-family="Nunito, sans-serif"
+                                font-size="14.5" font-weight="700" fill="#4A5568">Mindset Shifts for Leaders</text>
+                            <text x="827.5" y="187" text-anchor="middle" font-family="Caveat, cursive" font-size="21"
+                                font-weight="700" fill="#1E8A8A">Emerge as a leader</text>
+                        </g>
+
+                        <!-- Bottom Progression Caption -->
+                        <line x1="120" y1="348" x2="880" y2="348" stroke="#CBD5E1" stroke-width="2"
+                            stroke-dasharray="6 6" />
+                        <rect x="330" y="334" width="340" height="28" rx="14" fill="#FEFDF8" />
+                        <text x="500" y="353" text-anchor="middle" font-family="Kalam, cursive" font-size="17"
+                            font-weight="700" fill="#135E67" letter-spacing="1.5">LEARN • COLLABORATE • EMERGE</text>
+                    </svg>
+                </div>
+
+                <!-- Three Learning Area Cards (with Placeholders for Beginner & Level-Up Material) -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Topic 1: 5 Meeting Basics -->
+                    <article class="bubbly-card p-8 bg-white flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span
+                                    class="inline-block px-3.5 py-1 rounded-full bg-brand-mint/50 text-brand-marine font-bold text-xs uppercase tracking-wider">
+                                    Beginner Material
+                                </span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-teal">
+                                    Coming Soon
+                                </span>
+                            </div>
+                            <h3 class="text-3xl font-marker font-bold text-brand-marine mb-1">
+                                5 Meeting Basics
+                            </h3>
+                            <p class="text-xl font-hand font-bold text-brand-teal mb-4">
+                                Choreography for Success
+                            </p>
+                            <p class="text-brand-text/80 text-base md:text-lg font-semibold leading-relaxed mb-6">
+                                Practical starter habits and simple meeting choreography designed to help any team
+                                respect time, clarify purpose, and build immediate confidence in the room.
+                            </p>
+                        </div>
+                        <div
+                            class="p-4 rounded-2xl border-2 border-dashed border-brand-seafoam/70 bg-brand-mint/15 text-brand-text/75 text-sm font-semibold">
+                            Placeholder for beginner curriculum, quick-start guides, and 5 Meeting Basics resources.
+                        </div>
+                    </article>
+
+                    <!-- Topic 2: 4 Principles -->
+                    <article class="bubbly-card p-8 bg-white flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span
+                                    class="inline-block px-3.5 py-1 rounded-full bg-brand-peach/60 text-brand-marine font-bold text-xs uppercase tracking-wider">
+                                    Core Framework
+                                </span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-teal">
+                                    Live Now
+                                </span>
+                            </div>
+                            <h3 class="text-3xl font-marker font-bold text-brand-marine mb-1">
+                                4 Principles
+                            </h3>
+                            <p class="text-xl font-hand font-bold text-brand-teal mb-4">
+                                Curating the Experience
+                            </p>
+                            <p class="text-brand-text/80 text-base md:text-lg font-semibold leading-relaxed mb-6">
+                                Our signature whiteboard principles for shaping room energy, honoring attendees' time,
+                                and turning everyday meetings into spaces where people genuinely engage.
+                            </p>
+                        </div>
+                        <a href="#principles"
+                            class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-brand-peach/35 border-2 border-brand-marine/20 text-brand-marine font-bold text-sm hover:bg-brand-peach/60 transition-colors">
+                            Explore the 4 Principles ↑
+                        </a>
+                    </article>
+
+                    <!-- Topic 3: 4 Transitions -->
+                    <article class="bubbly-card p-8 bg-white flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span
+                                    class="inline-block px-3.5 py-1 rounded-full bg-brand-blue/45 text-brand-marine font-bold text-xs uppercase tracking-wider">
+                                    Level-Up Course
+                                </span>
+                                <span class="text-xs font-bold uppercase tracking-wider text-brand-teal">
+                                    In Development
+                                </span>
+                            </div>
+                            <h3 class="text-3xl font-marker font-bold text-brand-marine mb-1">
+                                4 Transitions
+                            </h3>
+                            <p class="text-xl font-hand font-bold text-brand-teal mb-4">
+                                Mindset Shifts for Leaders
+                            </p>
+                            <p class="text-brand-text/80 text-base md:text-lg font-semibold leading-relaxed mb-6">
+                                Our level-up course for advancing the four core mindset shifts that empower leaders to
+                                create healthier, more collaborative workplace experiences.
+                            </p>
+                        </div>
+                        <div
+                            class="p-4 rounded-2xl border-2 border-dashed border-brand-blue bg-brand-blue/15 text-brand-text/75 text-sm font-semibold">
+                            Placeholder for level-up course overview, mindset modules, and leader cohort details.
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
